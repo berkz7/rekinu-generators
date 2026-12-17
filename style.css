@@ -41,3 +41,8 @@ button {
     body { background: #fff; } 
     input { border: 0; } 
 }
+@media screen and (max-width: 500px) {
+  main { padding: 12px; }
+  .rinda { grid-template-columns: 1fr 1fr 40px; }
+  .rinda > :first-child { grid-column: 1 / -1; }
+}
