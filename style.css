@@ -46,3 +46,15 @@ button {
   .rinda { grid-template-columns: 1fr 1fr 40px; }
   .rinda > :first-child { grid-column: 1 / -1; }
 }
+label { display: block; }
+
+input[type="date"] {
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #fff;
+  min-width: 0;
+  height: 40px;
+}
+
+.dzest { padding: 0; }
