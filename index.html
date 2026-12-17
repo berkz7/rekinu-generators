@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rēķins</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Rēķins</h1>
+  <p><input placeholder="Rēķina numurs"></p>
+  <p><label>Datums <input type="date" id="datums"></label></p>
+  <p><label>Apmaksāt līdz <input type="date" id="termins"></label></p>
+  <p><input placeholder="Izrakstītājs (vārds, rekvizīti)"></p>
+  <p><input placeholder="Saņēmējs"></p>
+  <p><input placeholder="Bankas konts (IBAN)"></p>
+
+  <div class="rinda"><b>Pakalpojums</b><b>Daudzums</b><b>Cena, €</b></div>
+  <div id="rindas"></div>
+  <button id="pievienot">Pievienot rindu</button>
+
+  <p id="summa">Kopā: 0.00 €</p>
+  <p><label><input type="checkbox" id="pvn" style="width:auto"> Pievienot PVN 21%</label></p>
+  <button onclick="window.print()">Saglabāt kā PDF</button>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
