@@ -2,32 +2,46 @@
 <html lang="lv">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b63">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Rēķins</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
+  <img id="logo" alt="Logo" hidden>
   <h1>Rēķins</h1>
+  <p class="nedrukat"><label>Logo <input type="file" id="logoFails" accept="image/*"></label>
+    <button id="logoNost">Noņemt logo</button></p>
   <p><label>Rēķina numurs <input id="numurs"></label></p>
   <p><label>Datums <input type="date" id="datums"></label></p>
   <p><label>Apmaksāt līdz <input type="date" id="termins"></label></p>
   <p><label>Izrakstītājs <input id="izrakstitajs"></label></p>
   <p><label>Reģ. kods / PVN nr. <input id="kods"></label></p>
   <p><label>Adrese <input id="adrese"></label></p>
-  <p><label>Saņēmējs <input></label></p>
-  <p><label>Saņēmēja reģ. nr. un adrese <input></label></p>
+  <p><label>Saņēmējs <input id="sanemejs" list="klienti" autocomplete="off"></label><datalist id="klienti"></datalist></p>
+  <p><label>Saņēmēja reģ. nr. un adrese <input id="sanemejsInfo"></label></p>
   <p><label>Bankas konts (IBAN) <input id="iban"></label></p>
 
-  <div class="rinda"><b>Pakalpojums</b><b>Daudzums</b><b>Cena, €</b></div>
+  <div class="rinda galvene"><b>Pakalpojums</b><b>Daudzums</b><b>Cena, €</b></div>
   <div id="rindas"></div>
   <button id="pievienot" class="nedrukat">Pievienot rindu</button>
 
   <p class="nedrukat"><label><input type="checkbox" id="pvn"> Pievienot PVN 21%</label></p>
   <p id="summa">Kopā: 0.00 €</p>
   <p>Paraksts: ______________________</p>
-  <button class="nedrukat" onclick="window.print()">Saglabāt kā PDF</button>
+  <div class="josla nedrukat"><button id="pdf" onclick="window.print()">Saglabāt kā PDF</button></div>
+  <button class="nedrukat" onclick="location.reload()">Jauns rēķins</button>
+  <section class="nedrukat">
+    <h2>Vēsture</h2>
+    <p id="parads"></p>
+    <div id="vesture"></div>
+    <h2>Rezerves kopija</h2>
+    <button id="kopet">Lejupielādēt datus</button>
+    <p><label>Atjaunot no faila <input type="file" id="atjaunot" accept=".json"></label></p>
+  </section>
 </main>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
