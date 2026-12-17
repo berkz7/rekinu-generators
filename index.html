@@ -9,26 +9,25 @@
 <body>
 <main>
   <h1>Rēķins</h1>
-  <p><input id="numurs" placeholder="Rēķina numurs"></p>
+  <p><label>Rēķina numurs <input id="numurs"></label></p>
   <p><label>Datums <input type="date" id="datums"></label></p>
   <p><label>Apmaksāt līdz <input type="date" id="termins"></label></p>
-  <p><input id="izrakstitajs" placeholder="Izrakstītājs (vārds, rekvizīti)"></p>
-  <p><input id="kods" placeholder="Tavs reģ. kods vai PVN numurs"></p>
-  <p><input id="adrese" placeholder="Tava adrese"></p>
-  <p><input id="sanemejs" placeholder="Saņēmējs"></p>
-  <p><input placeholder="Saņēmēja reģ. numurs un adrese"></p>
-  <p><input id="iban" placeholder="Bankas konts (IBAN)"></p>
+  <p><label>Izrakstītājs <input id="izrakstitajs"></label></p>
+  <p><label>Reģ. kods / PVN nr. <input id="kods"></label></p>
+  <p><label>Adrese <input id="adrese"></label></p>
+  <p><label>Saņēmējs <input></label></p>
+  <p><label>Saņēmēja reģ. nr. un adrese <input></label></p>
+  <p><label>Bankas konts (IBAN) <input id="iban"></label></p>
 
   <div class="rinda"><b>Pakalpojums</b><b>Daudzums</b><b>Cena, €</b></div>
   <div id="rindas"></div>
-  <button id="pievienot">Pievienot rindu</button>
+  <button id="pievienot" class="nedrukat">Pievienot rindu</button>
 
+  <p class="nedrukat"><label><input type="checkbox" id="pvn"> Pievienot PVN 21%</label></p>
   <p id="summa">Kopā: 0.00 €</p>
-  <p class="nedrukat"><label><input type="checkbox" id="pvn" style="width:auto"> Pievienot PVN 21%</label></p>
   <p>Paraksts: ______________________</p>
-  <button onclick="window.print()">Saglabāt kā PDF</button>
+  <button class="nedrukat" onclick="window.print()">Saglabāt kā PDF</button>
 </main>
-
 <script src="script.js"></script>
 </body>
 </html>
