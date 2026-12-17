@@ -58,3 +58,11 @@ input[type="date"] {
 }
 
 .dzest { padding: 0; }
+
+@media print {
+  .nedrukat, .dzest { display: none; }
+  ::placeholder { color: transparent; }
+  main { border: 0; padding: 0; max-width: none; }
+  input { padding: 2px 0; }
+  .rinda { grid-template-columns: 3fr 1fr 1fr; }
+}
