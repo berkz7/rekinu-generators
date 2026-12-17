@@ -6,42 +6,44 @@
 <meta name="theme-color" content="#0f6b63">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Rēķins</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main>
-  <img id="logo" alt="Logo" hidden>
-  <h1>Rēķins</h1>
-  <p class="nedrukat"><label>Logo <input type="file" id="logoFails" accept="image/*"></label>
-    <button id="logoNost">Noņemt logo</button></p>
-  <p><label>Rēķina numurs <input id="numurs"></label></p>
-  <p><label>Datums <input type="date" id="datums"></label></p>
-  <p><label>Apmaksāt līdz <input type="date" id="termins"></label></p>
-  <p><label>Izrakstītājs <input id="izrakstitajs"></label></p>
-  <p><label>Reģ. kods / PVN nr. <input id="kods"></label></p>
-  <p><label>Adrese <input id="adrese"></label></p>
-  <p><label>Saņēmējs <input id="sanemejs" list="klienti" autocomplete="off"></label><datalist id="klienti"></datalist></p>
-  <p><label>Saņēmēja reģ. nr. un adrese <input id="sanemejsInfo"></label></p>
-  <p><label>Bankas konts (IBAN) <input id="iban"></label></p>
-
-  <div class="rinda galvene"><b>Pakalpojums</b><b>Daudzums</b><b>Cena, €</b></div>
-  <div id="rindas"></div>
-  <button id="pievienot" class="nedrukat">Pievienot rindu</button>
-
-  <p class="nedrukat"><label><input type="checkbox" id="pvn"> Pievienot PVN 21%</label></p>
-  <p id="summa">Kopā: 0.00 €</p>
-  <p>Paraksts: ______________________</p>
-  <div class="josla nedrukat"><button id="pdf" onclick="window.print()">Saglabāt kā PDF</button></div>
-  <button class="nedrukat" onclick="location.reload()">Jauns rēķins</button>
-  <section class="nedrukat">
-    <h2>Vēsture</h2>
-    <p id="parads"></p>
-    <div id="vesture"></div>
-    <h2>Rezerves kopija</h2>
-    <button id="kopet">Lejupielādēt datus</button>
-    <p><label>Atjaunot no faila <input type="file" id="atjaunot" accept=".json"></label></p>
-  </section>
+<img id="logo" alt="Logo" hidden>
+<h1>Rēķins</h1>
+<p><label>Rēķina numurs <input id="numurs"></label></p>
+<p><label>Datums <input type="date" id="datums"></label></p>
+<p><label>Apmaksāt līdz <input type="date" id="termins"></label></p>
+<h2 class="nedrukat">1. Tavi dati</h2>
+<p><label>Izrakstītājs <input id="izrakstitajs" placeholder="Vārds Uzvārds vai uzņēmums"></label></p>
+<p><label>Reģ. kods / PVN nr. <input id="kods"></label></p>
+<p><label>Adrese <input id="adrese"></label></p>
+<p><label>Bankas konts (IBAN) <input id="iban"></label></p>
+<h2 class="nedrukat">2. Klients</h2>
+<p><label>Saņēmējs <input id="sanemejs" list="klienti" autocomplete="off"></label></p>
+<datalist id="klienti"></datalist>
+<p><label>Saņēmēja reģ. nr. un adrese <input id="sanemejsInfo"></label></p>
+<h2 class="nedrukat">3. Pakalpojumi</h2>
+<div class="rinda galvene"><b>Pakalpojums</b><b>Daudzums</b><b>Mērv.</b><b>Cena, €</b></div>
+<div id="rindas"></div>
+<datalist id="mervienibas"><option>st.</option><option>gab.</option><option>kompl.</option></datalist>
+<button id="pievienot" class="nedrukat">+ Pievienot rindu</button>
+<p class="nedrukat"><label><input type="checkbox" id="pvn"> Esmu PVN maksātājs (pievienot 21%)</label></p>
+<p id="summa"></p>
+<p id="vardiem"></p>
+<p class="nedrukat"><label><input type="checkbox" id="bezParaksta"> Bez paraksta</label><small>Tikai likumā paredzētos gadījumos, piemēram, ja par to ir vienošanās ar klientu. Ja šaubies, paraksti.</small></p>
+<p id="paraksts">Paraksts: ______________________</p>
+<div class="josla nedrukat"><button id="pdf">Saglabāt kā PDF</button></div>
+<button class="nedrukat" onclick="location.reload()">Jauns rēķins</button>
+<p class="nedrukat"><small>Dati glabājas tikai tavā pārlūkā. Valsts un pašvaldību iestādēm vajag e-rēķinu, nevis PDF; uzņēmumiem savā starpā tas būs obligāts no 2028. gada.</small></p>
+<details class="nedrukat"><summary>Vēsture</summary><p id="parads"></p><div id="vesture"></div></details>
+<details class="nedrukat"><summary>Logo un rezerves kopija</summary>
+<p><label>Logo <input type="file" id="logoFails" accept="image/*"></label><button id="logoNost">Noņemt logo</button></p>
+<button id="kopet">Lejupielādēt datus</button>
+<p><label>Atjaunot no faila <input type="file" id="atjaunot" accept=".json"></label></p>
+</details>
 </main>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

@@ -58,3 +58,10 @@ input { border-radius: 6px; }
   .rinda label span { display: none; }
   input { min-height: 0; border-radius: 0; }
 }
+
+h2 { font-size: 1.05rem; color: #0f6b63; margin: 20px 0 0; }
+small { display: block; color: #4a5c64; }
+summary { padding: 12px 0; font-weight: bold; cursor: pointer; }
+.rinda { grid-template-columns: 3fr 1fr 1fr 1fr 40px; }
+@media screen and (max-width: 500px) { .rinda { grid-template-columns: 1fr 1fr 1fr 48px; } }
+@media print { .rinda { grid-template-columns: 3fr 1fr 1fr 1fr; } details.nedrukat, .tukss { display: none; } }

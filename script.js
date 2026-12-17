@@ -1,3 +1,27 @@
+// Summa vārdiem (līdz 999 999 €)
+function lidz999(n) {
+  const vieni = ['', 'viens', 'divi', 'trīs', 'četri', 'pieci', 'seši', 'septiņi', 'astoņi', 'deviņi',
+    'desmit', 'vienpadsmit', 'divpadsmit', 'trīspadsmit', 'četrpadsmit', 'piecpadsmit',
+    'sešpadsmit', 'septiņpadsmit', 'astoņpadsmit', 'deviņpadsmit'];
+  const desmiti = ['', '', 'divdesmit', 'trīsdesmit', 'četrdesmit', 'piecdesmit', 'sešdesmit',
+    'septiņdesmit', 'astoņdesmit', 'deviņdesmit'];
+  const s = Math.floor(n / 100), a = n % 100;
+  const simti = s === 0 ? '' : s === 1 ? 'viens simts' : vieni[s] + ' simti';
+  const atl = a < 20 ? vieni[a] : desmiti[Math.floor(a / 10)] + ' ' + vieni[a % 10];
+  return (simti + ' ' + atl).trim();
+}
+
+function vardiem(summa) {
+  const centiKopa = Math.round(summa * 100);
+  const eiro = Math.floor(centiKopa / 100), centi = centiKopa % 100;
+  if (eiro > 999999 || eiro < 0) return '';
+  const t = Math.floor(eiro / 1000);
+  const vienskaitlis = n => n % 10 === 1 && n % 100 !== 11;
+  const teksts = [t ? lidz999(t) + (vienskaitlis(t) ? ' tūkstotis' : ' tūkstoši') : '', lidz999(eiro % 1000)]
+    .join(' ').trim() || 'nulle';
+  return `${teksts} eiro, ${String(centi).padStart(2, '0')} ${vienskaitlis(centi) ? 'cents' : 'centi'}`;
+}
+
 const rindas = document.getElementById('rindas');
 const pvnRutina = document.getElementById('pvn');
 
@@ -8,6 +32,7 @@ function pievienotRindu() {
   rinda.innerHTML = `
     <label><span>Pakalpojums</span><input placeholder="Ko darīji"></label>
     <label><span>Daudzums</span><input type="number" inputmode="decimal" min="0" step="any" value="1" class="daudzums"></label>
+    <label><span>Mērv.</span><input list="mervienibas" class="merv" value="st."></label>
     <label><span>Cena, €</span><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" class="cena"></label>
     <button class="dzest" aria-label="Dzēst rindu">×</button>`;
   rindas.appendChild(rinda);
@@ -26,6 +51,7 @@ function aprekinat() {
     teksts += ' (bez PVN ' + kopa.toFixed(2) + ' €, PVN 21% ' + pvn.toFixed(2) + ' €)';
   }
   document.getElementById('summa').textContent = teksts;
+  document.getElementById('vardiem').textContent = 'Summa vārdiem: ' + vardiem(kopa + pvn);
   document.getElementById('pdf').textContent = 'Saglabāt PDF · ' + (kopa + pvn).toFixed(2) + ' €';
 }
 
@@ -110,7 +136,14 @@ function raditVesturi() {
       raditVesturi();
     };
 
-    bloks.append(teksts, statuss, dzest);
+    bloks.append(teksts, statuss);
+    if (r.rindas) {
+      const atkartot = document.createElement('button');
+      atkartot.textContent = 'Atkārtot';
+      atkartot.onclick = () => aizpildit(r);
+      bloks.append(atkartot);
+    }
+    bloks.append(dzest);
     return bloks;
   }));
 }
@@ -136,7 +169,10 @@ window.addEventListener('beforeprint', () => {
   const ieraksts = {
     numurs: numurs.value, klients, summa,
     termins: elements('termins').value,
-    samaksats: vecais ? vecais.samaksats : false
+    samaksats: vecais ? vecais.samaksats : false,
+    info: elements('sanemejsInfo').value,
+    pvn: pvnRutina.checked,
+    rindas: [...rindas.querySelectorAll('.rinda')].map(r => [...r.querySelectorAll('input')].map(i => i.value))
   };
   if (vecais) Object.assign(vecais, ieraksts);
   else vesture.unshift(ieraksts);
@@ -209,4 +245,62 @@ elements('atjaunot').addEventListener('change', async event => {
   } catch {
     alert('Šis fails nav derīga rezerves kopija.');
   }
+});
+
+// 10. Atkārtot rēķinu (numurs un datumi paliek jaunie)
+function aizpildit(r) {
+  elements('sanemejs').value = r.klients;
+  elements('sanemejsInfo').value = r.info || '';
+  pvnRutina.checked = r.pvn;
+  localStorage.setItem('pvn', r.pvn);
+  rindas.replaceChildren();
+  r.rindas.forEach(vertibas => {
+    pievienotRindu();
+    rindas.lastElementChild.querySelectorAll('input').forEach((i, n) => i.value = (vertibas.length === 3 ? [vertibas[0], vertibas[1], '', vertibas[2]] : vertibas)[n]);
+  });
+  // ja šis numurs jau ir vēsturē, iedod nākamo
+  const aiznemti = lasit('vesture', []).map(v => v.numurs);
+  while (aiznemti.includes(numurs.value) && /\d+$/.test(numurs.value)) {
+    numurs.value = numurs.value.replace(/\d+$/, c => String(Number(c) + 1).padStart(c.length, '0'));
+  }
+  aprekinat();
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 11. Atceras PVN izvēli
+pvnRutina.checked = localStorage.getItem('pvn') === 'true';
+pvnRutina.addEventListener('change', () => localStorage.setItem('pvn', pvnRutina.checked));
+aprekinat();
+
+// 12. Paraksts
+elements('bezParaksta').checked = localStorage.getItem('bezParaksta') === 'true';
+function raditParakstu() {
+  const bez = elements('bezParaksta').checked;
+  localStorage.setItem('bezParaksta', bez);
+  elements('paraksts').textContent = bez
+    ? 'Rēķins sagatavots elektroniski un derīgs bez paraksta.'
+    : 'Paraksts: ______________________';
+}
+elements('bezParaksta').addEventListener('change', raditParakstu);
+raditParakstu();
+
+// 13. Pārbaude pirms PDF
+elements('pdf').onclick = () => {
+  const vajag = { numurs: 'rēķina numurs', datums: 'datums', izrakstitajs: 'izrakstītājs',
+    kods: 'reģ. kods', sanemejs: 'saņēmējs' };
+  if (pvnRutina.checked) Object.assign(vajag, { adrese: 'tava adrese', sanemejsInfo: 'klienta reģ. nr. un adrese' });
+  const trukst = Object.keys(vajag).filter(id => !elements(id).value.trim()).map(id => vajag[id]);
+  const derigaRinda = [...rindas.querySelectorAll('.rinda')].some(r =>
+    r.querySelector('input').value.trim() && Number(r.querySelector('.cena').value) > 0);
+  if (!derigaRinda) trukst.push('pakalpojums ar cenu');
+  if (trukst.length) alert('Vēl jāaizpilda: ' + trukst.join(', ') + '.');
+  else window.print();
+};
+
+// Tukšos laukus PDF nerāda
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('main > p').forEach(p => {
+    const lauks = p.querySelector('input:not([type="checkbox"])');
+    if (lauks) p.classList.toggle('tukss', !lauks.value);
+  });
 });
