@@ -6,7 +6,7 @@ function pievienotRindu() {
   rinda.innerHTML = `
     <input placeholder="Ko darīji">
     <input type="number" min="0" value="1" class="daudzums">
-    <input type="number" min="0" step="0.01" value="0" class="cena"> <button class="dzest">Dzēst</button>`;
+    <input type="number" min="0" step="0.01" value="0" class="cena"> <button class="x">Dzēst</button>`;
   rindas.appendChild(rinda);
 }
 
